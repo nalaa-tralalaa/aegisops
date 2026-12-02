@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Local submission working files (contain account details, not for the public repo)
+submission/
+
+# Large demo media: upload to a video host instead of git history
+assets/*.mp4
+assets/*.mp3

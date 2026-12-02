@@ -1,0 +1,14 @@
+# Fallback hosting for the Node server (JSON API + optional model enrichment).
+# The primary public demo is the static GitHub Pages build; see README.
+# Render free tier: New > Blueprint > connect this repo. No env vars required.
+services:
+  - type: web
+    name: aegisops
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
