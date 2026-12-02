@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AegisOps is a multi-agent incident command system for autonomous SaaS teams.">
+  <title>AegisOps — Multi-Agent Incident Command</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AegisOps home">
+      <span class="brand-mark">A</span>
+      <span><strong>AegisOps</strong><small>Multi-agent incident command</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#console">Console</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#evaluation">Evaluation</a>
+    </nav>
+    <div class="live-pill"><span></span> Local engine ready</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Autonomous SaaS operations</div>
+      <h1>Turn raw incident noise into a verified command plan.</h1>
+      <p>Six specialized agents parse signals, correlate evidence, retrieve runbooks, rank root-cause hypotheses, enforce safety gates, and draft stakeholder updates in one inspectable workflow.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#console">Run the live demo</a>
+        <button class="button ghost" id="heroEvalButton" type="button">View evaluation</button>
+      </div>
+      <div class="hero-stats" aria-label="Product highlights">
+        <div><strong>6</strong><span>specialist agents</span></div>
+        <div><strong>4</strong><span>labeled eval scenarios</span></div>
+        <div><strong>0</strong><span>required API keys</span></div>
+        <div><strong>100%</strong><span>auditable decisions</span></div>
+      </div>
+    </section>
+
+    <section class="console-shell" id="console">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Incident console</div>
+          <h2>Command center</h2>
+        </div>
+        <p>Choose a realistic scenario or paste your own logs. The deterministic local engine works offline; an OpenAI-compatible model can enrich the summary when configured.</p>
+      </div>
+
+      <div class="console-grid">
+        <form class="panel input-panel" id="incidentForm">
+          <div class="panel-title">
+            <span>01</span>
+            <div><h3>Incident evidence</h3><p>Signals in, command plan out.</p></div>
+          </div>
+          <label>Scenario
+            <select id="scenarioSelect"></select>
+          </label>
+          <label>Incident title
+            <input id="titleInput" name="title" autocomplete="off">
+          </label>
+          <div class="two-col">
+            <label>Service
+              <input id="serviceInput" name="service" autocomplete="off">
+            </label>
+            <label>Environment
+              <input id="environmentInput" name="environment" autocomplete="off">
+            </label>
+          </div>
+          <label>Customer impact
+            <textarea id="impactInput" name="impact" rows="2"></textarea>
+          </label>
+          <label>Logs and events
+            <textarea id="logsInput" name="logs" rows="11" spellcheck="false"></textarea>
+          </label>
+          <button class="button primary wide" id="runButton" type="submit">Deploy agent team</button>
+          <p class="form-note" id="formStatus">Ready. No incident data leaves this machine unless an optional model endpoint is configured.</p>
+        </form>
+
+        <section class="panel results-panel" aria-live="polite">
+          <div class="panel-title">
+            <span>02</span>
+            <div><h3>Agent decision room</h3><p id="resultSubtitle">Run a scenario to see the full trace.</p></div>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <div class="orbit"><span></span><span></span><span></span></div>
+            <h3>Six agents are standing by</h3>
+            <p>Sentinel, Correlator, Archivist, Strategist, Verifier, and Comms will show their work here.</p>
+          </div>
+          <div id="results" class="hidden">
+            <div class="severity-card">
+              <div>
+                <span class="label">Severity</span>
+                <strong id="severityValue">P2</strong>
+                <small id="severityScore"></small>
+              </div>
+              <div>
+                <span class="label">Leading confidence</span>
+                <strong id="confidenceValue">0%</strong>
+                <small>Evidence-ranked, never presented as certainty</small>
+              </div>
+              <div>
+                <span class="label">Blast radius</span>
+                <strong id="blastValue">Contained</strong>
+                <small id="errorRateValue"></small>
+              </div>
+            </div>
+            <h3 id="headline"></h3>
+            <div id="agentTrail" class="agent-trail"></div>
+
+            <div class="result-columns">
+              <section>
+                <h4>Ranked hypotheses</h4>
+                <div id="hypotheses"></div>
+              </section>
+              <section>
+                <h4>Evidence timeline</h4>
+                <div id="timeline" class="timeline"></div>
+              </section>
+            </div>
+
+            <section>
+              <h4>Causal signal graph</h4>
+              <div id="graph" class="graph"></div>
+            </section>
+
+            <div class="result-columns">
+              <section>
+                <h4>Retrieved runbooks</h4>
+                <div id="runbooks"></div>
+              </section>
+              <section>
+                <h4>Safety verifier</h4>
+                <div id="verifier"></div>
+              </section>
+            </div>
+
+            <section>
+              <h4>Command plan</h4>
+              <div id="plan" class="plan"></div>
+            </section>
+
+            <section>
+              <h4>Stakeholder communications</h4>
+              <div class="comms-grid">
+                <article><span>Internal</span><p id="internalComms"></p></article>
+                <article><span>External</span><p id="externalComms"></p></article>
+              </div>
+              <p class="warning" id="commsWarning"></p>
+            </section>
+
+            <div class="export-row">
+              <button class="button ghost" id="exportJson" type="button">Export JSON</button>
+              <button class="button ghost" id="exportMarkdown" type="button">Export Markdown</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">System design</div>
+          <h2>Orchestration with guardrails</h2>
+        </div>
+        <p>Every agent has a narrow responsibility, structured output, and a visible audit trail. Production-changing actions remain approval-gated.</p>
+      </div>
+      <div class="architecture-grid">
+        <article><span>01</span><h3>Sentinel</h3><p>Parses timestamps, severity, status codes, latency, services, and failure signatures.</p></article>
+        <article><span>02</span><h3>Correlator</h3><p>Builds the evidence timeline and causal signal graph.</p></article>
+        <article><span>03</span><h3>Archivist</h3><p>Retrieves runbooks with transparent TF-IDF relevance scoring.</p></article>
+        <article><span>04</span><h3>Strategist</h3><p>Ranks hypotheses and produces phased mitigation and rollback steps.</p></article>
+        <article><span>05</span><h3>Verifier</h3><p>Checks evidence coverage, approval gates, and blocked autonomous actions.</p></article>
+        <article><span>06</span><h3>Comms</h3><p>Drafts internal and external updates without overstating root cause.</p></article>
+      </div>
+    </section>
+
+    <section class="evaluation panel" id="evaluation">
+      <div class="panel-title">
+        <span>03</span>
+        <div><h3>Evaluation harness</h3><p>Labeled incident scenarios run through the same engine as the demo.</p></div>
+      </div>
+      <button class="button primary" id="evalButton" type="button">Run evaluation</button>
+      <div id="evalResults" class="eval-results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>AegisOps</strong>
+    <span>Built for the Zyrelyx Global AI Hackathon sprint, December 2026.</span>
+  </footer>
+  <!-- engine.js is generated by scripts/build-static.js for the static demo.
+       When served by the Node server it may be absent; app.js then uses the API. -->
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
